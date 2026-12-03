@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #faf8f5;
+  --bg-sidebar: #f1ece2;
+  --bg-surface: #ffffff;
+  --bg-recessed: #f4f0e8;
+  --bg-active: #111111;
+  --text-active: #ffffff;
+  --border-ink: #111111;
+  --border-subtle: #d8d2c5;
+  --border-accent: #111111;
+  --shadow-ink: #111111;
+  --text-cream: #111111;
+  --text-secondary: #3f3d37;
+  --text-muted: #5c584f;
+  --status-connected: #4ade80;
+  --status-connected-dot: #111111;
+  --status-connected-text: #0a2e1a;
+  --danger-bg: #fee2e2;
+  --danger-border: #111111;
+  --danger-text: #991b1b;
+}
+
+html.dark {
+  --bg-canvas: #141618;
+  --bg-sidebar: #1a1d20;
+  --bg-surface: #202428;
+  --bg-recessed: #111315;
+  --bg-active: #f6d345;
+  --text-active: #111111;
+  --border-ink: #5a626d;
+  --border-subtle: #333840;
+  --border-accent: #f6d345;
+  --shadow-ink: #000000;
+  --text-cream: #f5f2eb;
+  --text-secondary: #b8bdc5;
+  --text-muted: #939aa4;
+  --status-connected: #22c55e;
+  --status-connected-dot: #052e16;
+  --status-connected-text: #052e16;
+  --danger-bg: #3d1a1f;
+  --danger-border: #ef4444;
+  --danger-text: #fca5a5;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #f6d345;
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea {
+    caret-color: #111111;
+  }
+
+  html.dark input,
+  html.dark textarea {
+    caret-color: #f6d345;
+  }
+
+  a,
+  button {
+    text-underline-offset: 3px;
+  }
+}
+
+.bg-brutal-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 14px,
+    rgba(255, 255, 255, 0.24) 14px,
+    rgba(255, 255, 255, 0.24) 28px
+  );
+}
+
+/* Custom themed scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) var(--bg-recessed);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-recessed);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  .print-hide,
+  header,
+  nav,
+  aside {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  html,
+  body,
+  #root,
+  .print-expand {
+    background: #ffffff !important;
+    color: #111111 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .print-transcript-feed {
+    overflow: visible !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  .print-message-bubble {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #d4d4d4 !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+  }
+
+  .print-message-bubble * {
+    color: #111111 !important;
+  }
+
+  .print-message-own {
+    border-left: 4px solid #f6d345 !important;
+  }
+}
