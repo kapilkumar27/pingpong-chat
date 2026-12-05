@@ -51,7 +51,7 @@ html.dark {
   body,
   #root {
     min-height: 100%;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    @apply font-sans;
   }
 
   body {
@@ -125,9 +125,11 @@ html.dark {
     scroll-behavior: auto;
   }
 
-  .animate-pulse,
-  .animate-ping {
-    animation: none !important;
+  #root *,
+  #root *::before,
+  #root *::after {
+    animation: none;
+    transition-duration: 0.01ms;
   }
 }
 
@@ -136,51 +138,62 @@ html.dark {
 }
 
 @media print {
-  .print-hide,
-  header,
-  nav,
-  aside {
-    display: none !important;
+  :root,
+  html.dark {
+    --bg-canvas: #ffffff;
+    --bg-surface: #ffffff;
+    --text-cream: #111111;
+    --text-secondary: #111111;
+    --text-muted: #111111;
+    --border-ink: #d4d4d4;
+    --shadow-ink: transparent;
   }
 
-  .print-only {
-    display: block !important;
+  #root .print-hide,
+  #root header,
+  #root nav,
+  #root aside {
+    display: none;
   }
 
-  html,
-  body,
+  #root .print-only {
+    display: block;
+  }
+
+  html[lang],
+  html[lang] body,
   #root,
-  .print-expand {
-    background: #ffffff !important;
-    color: #111111 !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    display: block !important;
+  #root .print-expand {
+    background: #ffffff;
+    color: #111111;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    display: block;
   }
 
-  .print-transcript-feed {
-    overflow: visible !important;
-    height: auto !important;
-    padding: 0 !important;
+  #root .print-transcript-feed {
+    overflow: visible;
+    height: auto;
+    padding: 0;
   }
 
-  .print-message-bubble {
+  #root .print-message-bubble {
     break-inside: avoid;
     page-break-inside: avoid;
-    background: #ffffff !important;
-    color: #111111 !important;
-    border: 1px solid #d4d4d4 !important;
-    box-shadow: none !important;
-    max-width: 100% !important;
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #d4d4d4;
+    box-shadow: none;
+    max-width: 100%;
   }
 
-  .print-message-bubble * {
-    color: #111111 !important;
+  #root .print-message-bubble * {
+    color: #111111;
   }
 
-  .print-message-own {
-    border-left: 4px solid #f6d345 !important;
+  #root .print-message-bubble.print-message-own {
+    border-left: 4px solid #f6d345;
   }
 }
