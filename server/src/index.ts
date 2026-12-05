@@ -9,14 +9,50 @@ import { TokenBucketRateLimiter } from './rateLimiter';
 import { ExtendedWebSocket, RoomManager } from './roomManager';
 
 const PORT = Number(process.env.PORT) || 8080;
+const DEFAULT_ALLOWED_ORIGINS = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+];
+
+function parseAllowedOrigins(rawOrigins?: string): Set<string> {
+  const candidates = rawOrigins ? rawOrigins.split(',') : DEFAULT_ALLOWED_ORIGINS;
+  const origins = new Set<string>();
+  for (const entry of candidates) {
+    const trimmed = entry.trim();
+    if (!trimmed) continue;
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        origins.add(parsed.origin);
+      } else {
+        console.warn(`Ignoring unsupported CORS origin protocol: "${trimmed}"`);
+      }
+    } catch {
+      console.warn(`Ignoring invalid CORS origin entry: "${trimmed}"`);
+    }
+  }
+  return origins;
+}
+
+const ALLOWED_ORIGINS = parseAllowedOrigins(process.env.CORS_ORIGINS);
 const roomManager = new RoomManager();
 
 const server = http.createServer((req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  const origin = req.headers.origin;
+  res.setHeader('Vary', 'Origin');
+
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
 
   if (req.method === 'OPTIONS') {
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Origin not allowed' }));
+      return;
+    }
     res.writeHead(204);
     res.end();
     return;
